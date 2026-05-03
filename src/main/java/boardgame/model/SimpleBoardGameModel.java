@@ -1,0 +1,72 @@
+package boardgame.model;
+
+public class SimpleBoardGameModel implements BoardGameModel {
+
+    public static final int BOARD_SIZE = 5;
+
+    private final Square[][] board;
+
+    private int numberOfCoins;
+
+    public SimpleBoardGameModel() {
+        board = new Square[BOARD_SIZE][BOARD_SIZE];
+        for (var i = 0; i < BOARD_SIZE; i++) {
+            for (var j = 0; j < BOARD_SIZE; j++) {
+                board[i][j] = Square.NONE;
+            }
+        }
+        numberOfCoins = 0;
+    }
+
+    @Override
+    public int getSize() {
+        return BOARD_SIZE;
+    }
+
+    @Override
+    public Square getSquare(int i, int j) {
+        return board[i][j];
+    }
+
+    @Override
+    public int getNumberOfCoins() {
+        return numberOfCoins;
+    }
+
+    @Override
+    public boolean isGameOver() {
+        return numberOfCoins == BOARD_SIZE * BOARD_SIZE;
+    }
+
+    @Override
+    public void makeMove(int row, int col) {
+        board[row][col] = switch (board[row][col]) {
+            case NONE -> {
+                numberOfCoins++;
+                yield Square.HEAD;
+            }
+            case HEAD -> Square.TAIL;
+            case TAIL -> {
+                numberOfCoins--;
+                yield Square.NONE;
+            }
+        };
+    }
+
+    public String toString() {
+        var sb = new StringBuilder();
+        for (var i = 0; i < BOARD_SIZE; i++) {
+            for (var j = 0; j < BOARD_SIZE; j++) {
+                sb.append(board[i][j].ordinal()).append(' ');
+            }
+            sb.append('\n');
+        }
+        return sb.toString();
+    }
+
+    static void main(String[] args) {
+        var model = new SimpleBoardGameModel();
+        System.out.println(model);
+    }
+
+}
